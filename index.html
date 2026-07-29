@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MongoDBデータ表示 | 第15回レポート</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://unpkg.com/vue@3.5.0/dist/vue.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="./config.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-header__inner">
+      <p class="eyebrow">JavaScriptフレームワークによるWebプログラミング</p>
+      <h1>Vue3</h1>
+    </div>
+  </header>
+
+  <main id="app" class="container" v-cloak>
+    <section class="card" aria-labelledby="data-title">
+      <div class="card__heading">
+        <div>
+          <p class="label">第15回レポート</p>
+          <h2 id="data-title">MongoDBのデータをテーブル表示する</h2>
+        </div>
+        <button class="reload-button" type="button" @click="loadItems" :disabled="loading">
+          {{ loading ? '読込中…' : '再読み込み' }}
+        </button>
+      </div>
+
+      <p class="endpoint">接続先：<code>{{ endpoint }}</code></p>
+
+      <div v-if="loading" class="status status--loading" role="status">
+        データを取得しています。
+      </div>
+
+      <div v-else-if="errorMessage" class="status status--error" role="alert">
+        <strong>データの取得に失敗しました。</strong>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <div v-else-if="items.length === 0" class="status" role="status">
+        MongoDBに表示できるデータがありません。
+      </div>
+
+      <div v-else class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">mail</th>
+              <th scope="col">tel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="item in items" :key="item._id || `${item.name}-${item.mail}`">
+              <td>{{ item.name }}</td>
+              <td>{{ item.mail }}</td>
+              <td>{{ item.tel }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="count" v-if="!loading && !errorMessage && items.length">
+        {{ items.length }}件のデータを表示しています。
+      </p>
+    </section>
+  </main>
+
+  <script src="./main.js"></script>
+</body>
+</html>
